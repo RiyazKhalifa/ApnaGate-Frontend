@@ -75,16 +75,16 @@ const NotificationListTable = () => {
                 header: 'ID',
                 cell: ({ row }) => <Typography color='text.primary'>#{row.original.id}</Typography>
             }),
-            columnHelper.accessor('customer', {
-                header: t('customer'),
+            columnHelper.accessor('recipient_type', {
+                header: t('recipient'),
                 cell: ({ row }) => (
                     <div className='flex flex-col'>
-                        <Typography color='text.primary' className='font-medium'>
-                            {row.original.customer ? row.original.customer.name : t('all_customers')}
+                        <Typography color='text.primary' className='font-medium capitalize'>
+                            {row.original.recipient_type || t('all_recipients')}
                         </Typography>
-                        {row.original.customer && (
+                        {row.original.recipient_id && (
                             <Typography variant='body2' className='text-slate-500'>
-                                {row.original.customer.email}
+                                ID: {row.original.recipient_id}
                             </Typography>
                         )}
                     </div>

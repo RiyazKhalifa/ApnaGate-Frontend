@@ -5,7 +5,7 @@ import createWebStorage from "redux-persist/lib/storage/createWebStorage"
 import { persistReducer, persistStore } from "redux-persist"
 import { Provider } from "react-redux"
 import { PersistGate } from "redux-persist/integration/react"
-import { userReducer, customerReducer } from "@/store/userSlice"
+import { userReducer } from "@/store/userSlice"
 
 const createNoopStorage = () => {
     return {
@@ -26,7 +26,6 @@ const storage = typeof window !== "undefined" ? createWebStorage("local") : crea
 // Combine reducers if you have more slices
 const rootReducer = combineReducers({
     user: userReducer,
-    customer: customerReducer,
 })
 
 // Persist config

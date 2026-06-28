@@ -14,6 +14,11 @@ const nextConfig = {
     basePath: process.env.BASEPATH || "",
 
     images: {
+        localPatterns: [
+            {
+                pathname: '/**'
+            }
+        ],
         remotePatterns: [
             {
                 protocol: 'http',

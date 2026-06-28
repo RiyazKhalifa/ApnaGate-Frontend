@@ -31,7 +31,7 @@ const RootLayout = async ({ children }) => {
 
     return (
         <html id="__next" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>
-            <body className="flex is-full min-bs-full flex-auto flex-col">
+            <body className="flex is-full min-bs-full flex-auto flex-col" suppressHydrationWarning>
                 <InitColorSchemeScript attribute="data" defaultMode={systemMode} />
                 <ReduxProvider>
                     <Toaster position="top-center" reverseOrder />

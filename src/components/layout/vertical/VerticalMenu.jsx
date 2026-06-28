@@ -75,11 +75,13 @@ const VerticalMenu = ({ scrollMenu }) => {
                         </MenuItem>
                     </Can>
                 </SubMenu>
-                <Can permission='customer.list'>
-                    <MenuItem href='/customers' icon={<i className='tabler-users-group' />}>
-                        {t('customers')}
+
+                <Can permission='society.list'>
+                    <MenuItem href='/societies' icon={<i className='tabler-building-community' />}>
+                        {t('societies')}
                     </MenuItem>
                 </Can>
+
                 <Can permission='contact.list'>
                     <MenuItem href='/contact_us' icon={<i className='tabler-mail' />}>
                         {t('contacts')}

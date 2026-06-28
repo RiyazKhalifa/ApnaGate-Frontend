@@ -188,7 +188,7 @@ const UserListTable = ({
                                         setLoading(true)
                                         const result = await editUserData(row.original.id)
                                         if (result?.status) {
-                                            setEditingUser(result.data)
+                                            setEditingUser(result)
                                             setAddUserOpen(true)
                                             window.scrollTo({ top: 0, behavior: 'smooth' })
                                         } else {
