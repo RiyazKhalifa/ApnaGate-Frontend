@@ -13,6 +13,10 @@ import { useTranslation } from 'react-i18next'
 import { useLoader } from '@/contexts/LoaderContext'
 import SocietyRoleListTable from '../roles/SocietyRoleListTable'
 import SocietyUserListTable from '../users/SocietyUserListTable'
+import BlockListTable from '../blocks/BlockListTable'
+import TowerListTable from '../towers/TowerListTable'
+import FloorListTable from '../floors/FloorListTable'
+import FlatListTable from '../flats/FlatListTable'
 
 const OverViewTab = ({ viewSocietyData }) => {
     const { t } = useTranslation()
@@ -46,6 +50,30 @@ const OverViewTab = ({ viewSocietyData }) => {
                             iconPosition='start' 
                             value='roles' 
                         />
+                        <Tab 
+                            label={t('blocks')} 
+                            icon={<i className='tabler-components' />} 
+                            iconPosition='start' 
+                            value='blocks' 
+                        />
+                        <Tab 
+                            label={t('towers')} 
+                            icon={<i className='tabler-building' />} 
+                            iconPosition='start' 
+                            value='towers' 
+                        />
+                        <Tab 
+                            label={t('floors')} 
+                            icon={<i className='tabler-layers-intersect' />} 
+                            iconPosition='start' 
+                            value='floors' 
+                        />
+                        <Tab 
+                            label={t('flats')} 
+                            icon={<i className='tabler-home' />} 
+                            iconPosition='start' 
+                            value='flats' 
+                        />
                     </CustomTabList>
                 </Grid>
                 <Grid size={{ xs: 12 }}>
@@ -64,6 +92,18 @@ const OverViewTab = ({ viewSocietyData }) => {
                     </TabPanel>
                     <TabPanel value='roles' className='p-0'>
                         <SocietyRoleListTable societyId={viewSocietyData?.id} setLoading={setLoading} />
+                    </TabPanel>
+                    <TabPanel value='blocks' className='p-0'>
+                        <BlockListTable societyId={viewSocietyData?.id} setLoading={setLoading} />
+                    </TabPanel>
+                    <TabPanel value='towers' className='p-0'>
+                        <TowerListTable societyId={viewSocietyData?.id} setLoading={setLoading} />
+                    </TabPanel>
+                    <TabPanel value='floors' className='p-0'>
+                        <FloorListTable societyId={viewSocietyData?.id} setLoading={setLoading} />
+                    </TabPanel>
+                    <TabPanel value='flats' className='p-0'>
+                        <FlatListTable societyId={viewSocietyData?.id} setLoading={setLoading} />
                     </TabPanel>
                 </Grid>
             </Grid>
